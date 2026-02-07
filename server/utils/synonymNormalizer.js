@@ -2,22 +2,43 @@ const SYNONYMS = {
   'react': 'react',
   'reactjs': 'react',
   'react.js': 'react',
-  'next': 'react',
-  'nextjs': 'react',
-  'next.js': 'react',
-  'node': 'node',
-  'nodejs': 'node',
-  'node.js': 'node',
-  'nest': 'node',
-  'nestjs': 'node',
-  'express': 'node',
-  'expressjs': 'node',
+  'next': 'nextjs',
+  'nextjs': 'nextjs',
+  'next.js': 'nextjs',
+  'node': 'nodejs',
+  'nodejs': 'nodejs',
+  'node.js': 'nodejs',
+  'nest': 'nestjs',
+  'nestjs': 'nestjs',
+  'express': 'expressjs',
+  'expressjs': 'expressjs',
   'mongo': 'mongodb',
   'mongodb': 'mongodb',
   'postgres': 'postgresql',
   'postgresql': 'postgresql',
   'mysql': 'mysql',
   'sql': 'sql',
+  'javascript': 'javascript',
+  'js': 'javascript',
+  'typescript': 'typescript',
+  'ts': 'typescript',
+  'python': 'python',
+  'py': 'python',
+  'java': 'java',
+  'c++': 'cpp',
+  'cpp': 'cpp',
+  'c#': 'csharp',
+  'csharp': 'csharp',
+  'html': 'html',
+  'css': 'css',
+  'aws': 'aws',
+  'azure': 'azure',
+  'docker': 'docker',
+  'kubernetes': 'kubernetes',
+  'k8s': 'kubernetes',
+  'git': 'git',
+  'github': 'git',
+  'gitlab': 'git',
   'btech': 'bachelor',
   'be': 'bachelor',
   'bs': 'bachelor',
@@ -27,20 +48,34 @@ const SYNONYMS = {
   'mtech': 'master',
   'ms': 'master',
   'master': 'master',
-  'web developer': 'software developer',
-  'software engineer': 'software developer',
-  'developer': 'software developer',
-  'engineer': 'software developer',
+  'web developer': 'developer',
+  'software engineer': 'developer',
+  'developer': 'developer',
+  'engineer': 'engineer',
   'technology': 'technology',
   'it': 'technology',
-  'software': 'technology',
+  'software': 'software',
   'tech': 'technology'
 };
 
 function normalizeToken(token) {
   if (!token) return '';
-  const lower = token.toLowerCase().trim();
-  return SYNONYMS[lower] || lower;
+  let lower = token.toLowerCase().trim()
+    .replace(/\.js$/i, 'js')
+    .replace(/\./g, '')
+    .replace(/[\s-_]/g, '');
+  
+  // Check exact match first
+  if (SYNONYMS[lower]) return SYNONYMS[lower];
+  
+  // Check if it contains key patterns
+  for (const [key, value] of Object.entries(SYNONYMS)) {
+    if (lower.includes(key.replace(/[\s-_]/g, '')) || key.replace(/[\s-_]/g, '').includes(lower)) {
+      return value;
+    }
+  }
+  
+  return lower;
 }
 
 function normalizeTokens(arr) {

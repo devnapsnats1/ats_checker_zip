@@ -24,7 +24,8 @@ function tokenize(text) {
 function matchExperience(candidate, required, label) {
   if (!required) return { match: 0, reason: 'Not required' };
   if (candidate >= required) return { match: 1, reason: `${candidate} years (meets ${required}+ required)` };
-  if (candidate >= required * 0.6) return { match: 0.5, reason: `${candidate} years (below ${required} required)` };
+  if (candidate >= required * 0.5) return { match: 0.6, reason: `${candidate} years (close to ${required} required)` };
+  if (candidate > 0) return { match: 0.3, reason: `${candidate} years (below ${required} required)` };
   return { match: 0, reason: `${candidate} years (below ${required} required)` };
 }
 
@@ -40,8 +41,8 @@ function matchText(resumeValue, jobValue, label) {
   const overlap = jTokens.filter(t => rSet.has(t)).length;
   const ratio = overlap / jTokens.length;
   
-  if (ratio >= 0.5) return { match: 1, reason: 'Strong overlap' };
-  if (ratio >= 0.2 || overlap > 0) return { match: 0.5, reason: 'Partial overlap' };
+  if (ratio >= 0.3) return { match: 1, reason: 'Strong overlap' };
+  if (ratio >= 0.1 || overlap > 0) return { match: 0.6, reason: 'Partial overlap' };
   
   return { match: 0, reason: 'Different field' };
 }
@@ -52,11 +53,11 @@ function matchBoolean(value, label) {
 }
 
 function matchQuality(value, positiveKeywords) {
-  if (!value) return { match: 0, reason: 'Not detected' };
+  if (!value) return { match: 0.3, reason: 'Not explicitly detected' };
   const lower = value.toLowerCase();
   const isPositive = positiveKeywords.some(kw => lower.includes(kw));
   if (isPositive) return { match: 1, reason: value };
-  return { match: 0, reason: value };
+  return { match: 0.5, reason: value };
 }
 
 function computeSkillCoverage(resumeFeatures, jobFeatures) {
@@ -71,8 +72,25 @@ function computeSkillCoverage(resumeFeatures, jobFeatures) {
 function getParameterMatches(resumeFeatures, jobFeatures) {
   const matches = {};
   
+  console.log('\n🎯 Starting Parameter Matching...');
+  console.log('Resume has:', {
+    coreSkills: (resumeFeatures.coreSkills || []).length,
+    secondarySkills: (resumeFeatures.secondarySkills || []).length,
+    tools: (resumeFeatures.tools || []).length
+  });
+  console.log('Job requires:', {
+    coreSkills: (jobFeatures.coreSkills || []).length,
+    secondarySkills: (jobFeatures.secondarySkills || []).length,
+    tools: (jobFeatures.tools || []).length
+  });
+  
+  console.log('\n📊 Matching Core Skills...');
   matches.coreSkills = matchArrays(jobFeatures.coreSkills || [], resumeFeatures.coreSkills || []);
+  
+  console.log('\n📊 Matching Secondary Skills...');
   matches.secondarySkills = matchArrays(jobFeatures.secondarySkills || [], resumeFeatures.secondarySkills || []);
+  
+  console.log('\n📊 Matching Tools...');
   matches.tools = matchArrays(jobFeatures.tools || [], resumeFeatures.tools || []);
   matches.responsibilities = matchArraysKeywords(jobFeatures.responsibilities || [], resumeFeatures.responsibilities || []);
   matches.keywords = matchArrays(jobFeatures.keywords || [], resumeFeatures.keywords || []);

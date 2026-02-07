@@ -11,21 +11,18 @@ const hasOpenAI = process.env.OPENAI_API_KEY &&
                   process.env.OPENAI_API_KEY.trim() !== '';
 
 if (!hasGemini && !hasOpenAI) {
-  console.error('FATAL ERROR: No valid API keys found.');
-  console.error('Please provide at least one of:');
-  console.error('  - GEMINI_API_KEY (get from https://aistudio.google.com/)');
-  console.error('  - OPENAI_API_KEY (get from https://platform.openai.com/)');
-  console.error('\nCurrent environment variables:');
-  console.error('  GEMINI_API_KEY:', process.env.GEMINI_API_KEY ? 'Set (hidden)' : 'Not set');
-  console.error('  OPENAI_API_KEY:', process.env.OPENAI_API_KEY ? 'Set (hidden)' : 'Not set');
-  process.exit(1);
+  console.warn('⚠️ WARNING: No API keys configured.');
+  console.warn('AI features will not work until you add:');
+  console.warn('  - GEMINI_API_KEY (get from https://aistudio.google.com/)');
+  console.warn('  - or OPENAI_API_KEY (get from https://platform.openai.com/)');
+  console.warn('\nServer continuing in limited mode for testing...\n');
 }
 
 if (hasGemini && hasOpenAI) {
   console.log('✨ Dual AI mode: Both Gemini and OpenAI keys detected (automatic fallback enabled)');
 } else if (hasGemini) {
   console.log('🔑 Using Gemini API only');
-} else {
+} else if (hasOpenAI) {
   console.log('🔑 Using OpenAI API only');
 }
 

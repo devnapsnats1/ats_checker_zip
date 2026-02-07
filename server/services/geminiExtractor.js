@@ -135,8 +135,23 @@ async function extractStructuredFeatures(text, isJD = false) {
     const aiClient = new AIClient();
     const prompt = `${PROMPT}\n\nText:\n${cleanText}`;
     const txt = await aiClient.generateContent(prompt);
+    
+    if (!txt || txt.length === 0) {
+      console.error('❌ Empty AI response received');
+      throw new Error('Empty response from AI provider');
+    }
+    
+    console.log('\n🤖 AI Response length:', txt.length, 'chars');
+    console.log('📝 First 200 chars:', txt.substring(0, 200));
+    
     const clean = txt.replace(/```json|```/g, '').trim();
     const parsed = parseJsonFromText(clean);
+    console.log('📦 Parsed features:', {
+      coreSkills: (parsed.coreSkills || []).length,
+      secondarySkills: (parsed.secondarySkills || []).length,
+      tools: (parsed.tools || []).length,
+      title: parsed.title || 'N/A'
+    });
     
     const tools = (parsed.tools || []).filter(tool => {
       const lower = tool.toLowerCase();
@@ -197,38 +212,9 @@ async function extractStructuredFeatures(text, isJD = false) {
       languageQuality: parsed.languageQuality || ''
     };
   } catch (err) {
-    console.error('Feature extraction error:', err.message);
-    return {
-      coreSkills: [],
-      secondarySkills: [],
-      tools: [],
-      title: '',
-      relevantExperience: 0,
-      totalExperience: 0,
-      responsibilities: [],
-      industry: '',
-      projects: [],
-      skillRecency: '',
-      toolProficiency: [],
-      employmentStability: '',
-      careerProgression: '',
-      responsibilityComplexity: '',
-      leadership: [],
-      educationLevel: '',
-      educationField: '',
-      certifications: [],
-      portfolio: '',
-      city: '',
-      country: '',
-      remotePreference: '',
-      noticePeriod: '',
-      employmentType: '',
-      keywords: [],
-      softSkills: [],
-      achievements: [],
-      resumeStructure: '',
-      languageQuality: ''
-    };
+    console.error('❌ Feature extraction error:', err.message);
+    console.error('Full error:', err);
+    throw err; // Throw the error instead of silently returning empty features
   }
 }
 

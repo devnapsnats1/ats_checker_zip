@@ -7,6 +7,7 @@ const healthRoutes = require('./routes/healthRoutes');
 const resumeRoutes = require('./routes/resumeRoutes');
 const jobRoutes = require('./routes/jobRoutes');
 const scoreRoutes = require('./routes/scoreRoutes');
+const batchRoutes = require('./routes/batchRoutes');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
@@ -36,6 +37,7 @@ app.use('/health', healthRoutes);
 app.use('/api/resume', resumeRoutes);
 app.use('/api/job', jobRoutes);
 app.use('/api/score', scoreRoutes);
+app.use('/api/batch', batchRoutes);
 
 // Only serve static files if NOT in production (Railway doesn't need this)
 if (process.env.NODE_ENV !== 'production') {

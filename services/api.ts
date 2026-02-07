@@ -55,3 +55,22 @@ export const scoreCandidateV2 = async (
   const response = await axios.post(`${API_BASE_URL}/api/score/v2`, { resumeText, jobText });
   return response.data;
 };
+
+/**
+ * Batch process multiple resumes from a ZIP file
+ */
+export const scoreBatchZip = async (
+  zipFile: File,
+  jobText: string
+): Promise<any> => {
+  const formData = new FormData();
+  formData.append('zipFile', zipFile);
+  formData.append('jobText', jobText);
+  
+  const response = await axios.post(`${API_BASE_URL}/api/batch/score-zips`, formData, {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+  });
+  return response.data;
+};

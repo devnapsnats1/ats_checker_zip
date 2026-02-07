@@ -38,17 +38,27 @@ const calculateScoreV2 = async (req, res) => {
 
     // 1. extract resume features
     const resumeFeatures = await extractStructuredFeatures(resumeText, false);
+    console.log('\n📄 Resume Features Extracted:');
+    console.log('- Core Skills:', resumeFeatures.coreSkills?.length || 0);
+    console.log('- Secondary Skills:', resumeFeatures.secondarySkills?.length || 0);
+    console.log('- Tools:', resumeFeatures.tools?.length || 0);
+    console.log('- Experience:', resumeFeatures.totalExperience);
 
     // 2. extract job features
     const jobFeatures = await extractStructuredFeatures(jobText, true);
+    console.log('\n💼 Job Features Extracted:');
+    console.log('- Core Skills:', jobFeatures.coreSkills?.length || 0);
+    console.log('- Secondary Skills:', jobFeatures.secondarySkills?.length || 0);
+    console.log('- Tools:', jobFeatures.tools?.length || 0);
+    console.log('- Experience Required:', jobFeatures.relevantExperience);
 
     // 3. compute deterministic score
     const { finalScore: score, breakdown } = computeScore(resumeFeatures, jobFeatures);
 
-    console.log('Score calculation complete:');
-    console.log('- Score:', score);
-    console.log('- Breakdown keys:', Object.keys(breakdown).length);
-    console.log('- Matched params:', Object.values(breakdown).filter(p => p.match > 0).length);
+    console.log('\n✅ Score calculation complete:');
+    console.log('- Final Score:', score + '%');
+    console.log('- Total Parameters:', Object.keys(breakdown).length);
+    console.log('- Matched Parameters:', Object.values(breakdown).filter(p => p.match > 0).length);
 
     // 4. generate explanation
     const explanation = await explain({ score, breakdown, resumeFeatures, jobFeatures });
