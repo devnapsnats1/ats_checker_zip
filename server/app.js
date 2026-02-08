@@ -22,7 +22,13 @@ const limiter = rateLimit({
 // CORS configuration for production
 const corsOptions = {
   origin: process.env.NODE_ENV === 'production' 
-    ? [process.env.FRONTEND_URL, /\.vercel\.app$/, /\.railway\.app$/]
+    ? [
+        process.env.FRONTEND_URL, 
+        /\.netlify\.app$/, 
+        /\.vercel\.app$/, 
+        /\.railway\.app$/,
+        /\.onrender\.com$/
+      ]
     : '*',
   credentials: true
 };

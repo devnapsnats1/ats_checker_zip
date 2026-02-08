@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: ats-score-checker-api
+    env: node
+    region: oregon
+    buildCommand: cd server && npm install
+    startCommand: cd server && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: GEMINI_API_KEY
+        sync: false  # Set this manually in Render dashboard
+      - key: GEMINI_MODEL
+        value: gemini-2.0-flash-exp
+      - key: FRONTEND_URL
+        sync: false  # Set this to your Netlify URL in Render dashboard
+    healthCheckPath: /health

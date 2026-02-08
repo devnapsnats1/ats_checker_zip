@@ -96,6 +96,21 @@ npm run dev
 - **AI:** Gemini 1.5 Pro, GPT-4o-mini
 - **Scoring:** Custom deterministic engine with fuzzy matching
 
+## Production Deployment
+
+Ready to deploy to production?
+
+- **📘 Full Deployment Guide**: See [RENDER_NETLIFY_DEPLOYMENT.md](RENDER_NETLIFY_DEPLOYMENT.md) for detailed instructions
+- **✅ Quick Checklist**: Use [DEPLOYMENT_CHECKLIST.md](DEPLOYMENT_CHECKLIST.md) to track your progress
+- **Backend**: Deploy to [Render](https://render.com) (Free tier available)
+- **Frontend**: Deploy to [Netlify](https://netlify.com) (Free tier available)
+
+Configuration files included:
+- `netlify.toml` - Netlify deployment configuration
+- `render.yaml` - Render deployment configuration
+- `.env.example` - Frontend environment template
+- `server/.env.render.example` - Backend environment template
+
 ## License
 
 MIT

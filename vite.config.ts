@@ -7,6 +7,7 @@ export default defineConfig(({ mode }) => {
     const apiUrl = env.VITE_API_URL || 'http://localhost:5001';
     
     return {
+      publicDir: 'public',
       server: {
         port: 3000,
         host: '0.0.0.0',

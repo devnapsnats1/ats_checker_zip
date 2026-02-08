@@ -2,7 +2,35 @@
 node_modules/
 dist/
 .env
+.env.local
+.env.production
+.env.development
 server/.env
+server/.env.local
 .DS_Store
 .vercel
 .env*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Uploads
+uploads/
+*.pdf
+*.docx
+*.doc
+
+# Build files
+build/
+.cache/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
