@@ -1,6 +1,6 @@
 # 🚀 Quick Netlify Deployment Guide
 
-Your backend is live at: **https://ats-resume-score-rufw.onrender.com**
+Your backend is live at: **https://ats-checker-zip.onrender.com**
 
 ## ✅ What's Already Done:
 
@@ -33,7 +33,7 @@ Your backend is live at: **https://ats-resume-score-rufw.onrender.com**
    - Click "Show advanced"
    - Click "New variable"
    - Key: `VITE_API_URL`
-   - Value: `https://ats-resume-score-rufw.onrender.com`
+   - Value: `https://ats-checker-zip.onrender.com`
 
 6. **Click "Deploy site"**
 
@@ -66,7 +66,7 @@ netlify deploy --prod
 After getting your Netlify URL:
 
 1. Go to Render: https://dashboard.render.com
-2. Select your service: **ats-resume-score-rufw**
+2. Select your service: **ats-checker-zip**
 3. Go to **"Environment"** tab
 4. Find or add `FRONTEND_URL` variable:
    ```
@@ -87,7 +87,7 @@ After getting your Netlify URL:
 ### Quick Health Check:
 ```bash
 # Test backend
-curl https://ats-resume-score-rufw.onrender.com/health
+curl https://ats-checker-zip.onrender.com/health
 
 # Should return: {"status":"ok","timestamp":"..."}
 ```
@@ -95,9 +95,9 @@ curl https://ats-resume-score-rufw.onrender.com/health
 ## 📋 Your Deployment URLs
 
 ```
-Backend (Render):  https://ats-resume-score-rufw.onrender.com
+Backend (Render):  https://ats-checker-zip.onrender.com
 Frontend (Netlify): https://_____________________.netlify.app (fill after deploy)
-Health Check:       https://ats-resume-score-rufw.onrender.com/health
+Health Check:       https://ats-checker-zip.onrender.com/health
 ```
 
 ## ⚠️ Troubleshooting
@@ -109,7 +109,7 @@ Health Check:       https://ats-resume-score-rufw.onrender.com/health
 
 ### Cannot Connect to Backend
 - Check if backend is sleeping (Render free tier sleeps after 15 min)
-- Visit health endpoint to wake it: https://ats-resume-score-rufw.onrender.com/health
+- Visit health endpoint to wake it: https://ats-checker-zip.onrender.com/health
 - Wait 30 seconds for cold start
 
 ### Build Fails on Netlify
